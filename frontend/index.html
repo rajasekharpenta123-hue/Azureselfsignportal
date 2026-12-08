@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Cloud Deployer</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- LOGIN SCREEN -->
+    <div id="login-section" class="hidden login-wrapper">
+        <div class="login-card">
+            <h2 style="color: #3b82f6; margin-bottom: 10px;">☁️ Cloud Deployer</h2>
+            <p style="color: #94a3b8; margin-bottom: 20px;">Sign in to manage your Azure resources.</p>
+            <button class="btn primary" style="width: 100%; padding: 12px;" onclick="doLogin()">Sign in with Microsoft</button>
+        </div>
+    </div>
+
+    <!-- DASHBOARD SCREEN -->
+    <div id="welcome-section" class="hidden dashboard-wrapper">
+        <div class="main-card">
+            
+            <div class="header">
+                <h1>🚀 Cloud Deployer</h1>
+                <div class="user-block">
+                    <span>Signed in as <strong id="whoami-header">...</strong></span>
+                    <button class="btn-signout" onclick="logout()">Sign Out</button>
+                </div>
+            </div>
+
+            <!-- Provision Section -->
+            <h3 class="section-title">Provision New Resources</h3>
+            <div class="grid-container">
+                <div class="resource-box" onclick="selectResource('vm')">
+                    <span class="icon">🖥️</span>
+                    <h4>Virtual Machine</h4>
+                    <p>Deploy Windows or Linux VMs</p>
+                </div>
+                <div class="resource-box" onclick="selectResource('storage')">
+                    <span class="icon">🗄️</span>
+                    <h4>Storage Account</h4>
+                    <p>Create Blob or File Storage</p>
+                </div>
+                <div class="resource-box" onclick="selectResource('appservice')">
+                    <span class="icon">🌐</span>
+                    <h4>App Service</h4>
+                    <p>Deploy Web Apps & APIs</p>
+                </div>
+            </div>
+
+            <hr class="divider">
+            
+            <!-- Manage Section -->
+            <h3 class="section-title">Manage Existing Resources</h3>
+            <div class="grid-container manage-grid">
+                <div class="resource-box manage-box" onclick="selectResource('attach-disk')">
+                    <span class="icon">💾</span>
+                    <h4>Attach Data Disk</h4>
+                    <p>Add a new disk to an existing VM</p>
+                </div>
+                <div class="resource-box manage-box" onclick="selectResource('add-subnet')">
+                    <span class="icon">🕸️</span>
+                    <h4>Add Subnet</h4>
+                    <p>Expand an existing Virtual Network</p>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- CONFIGURATION WIZARD -->
+    <div id="config-section" class="hidden glass-panel">
+        <div class="panel-header">
+            <h2 id="cfg-title">⚙️ Configure Resource</h2>
+            <button class="btn-cancel" onclick="backHome()">Cancel</button>
+        </div>
+        <div id="resource-fields"></div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
